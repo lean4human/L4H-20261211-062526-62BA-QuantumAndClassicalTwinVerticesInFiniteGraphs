@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062526-62BA-QuantumAndClassicalTwinVerticesInFiniteGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can a finite classical simple graph $G=(V,E)$ have quantum twin vertices when it has no ordinary twin vertices? In full, does there exist such a graph, a compact quantum group $H$, and two distinct actions $\\rho_1,\\rho_2\\colon\\mathbb C^V\\to\\mathbb C^V\\otimes_{\\min}\\mathrm{C}(H)$ of that same $H$ on $G$ such that\n$$\\forall f\\in\\mathbb C^V,\\quad \\rho_1(A_G f)=\\rho_2(A_G f)?$$\nThe authors' twin-transposition construction gives the implication from ordinary twins to quantum twins. The question therefore asks whether the two notions always coincide.",
+          "title": "Can quantum twins occur in a finite classical graph without ordinary twins?",
+          "value": "This determines whether compact quantum group actions introduce any twin vertices beyond those detected by equality of open neighborhoods."
+        },
+        "zh": {
+          "statement": "有限经典简单图 $G=(V,E)$ 没有普通孪生顶点时，能否具有量子孪生顶点？具体来说，是否存在这样的图、一个紧量子群 $H$ 以及同一个 $H$ 在 $G$ 上的两个不同作用 $\\rho_1,\\rho_2\\colon\\mathbb C^V\\to\\mathbb C^V\\otimes_{\\min}\\mathrm{C}(H)$，满足\n$$\\forall f\\in\\mathbb C^V,\\quad \\rho_1(A_G f)=\\rho_2(A_G f)?$$\n原作者通过交换一对普通孪生顶点，给出了普通孪生蕴含量子孪生的构造。因此，本题也可表述为这两个概念是否总是等价。",
+          "title": "没有普通孪生顶点的有限经典图能否具有量子孪生顶点？",
+          "value": "这一比较确定紧量子群作用是否能在开邻域互不相同的图上产生量子孪生顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arkadiusz Bochniak",
+          "Igor Chełstowski",
+          "Paweł Kasprzak",
+          "Piotr M. Sołtan"
+        ],
+        "locator": "Opening paragraph of Section Three, subsection two, on page eleven.",
+        "path": "README.md",
+        "prior_credit": "The four paper authors pose the comparison and give the twin-transposition construction. The TruReturing team proves general algebraic rigidity for finite twin-free graphs.",
+        "revision": "55c0cbc1cc408f9793fb3396165d60f7a8a2d3e4",
+        "sha256": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a"
+      },
+      "state": "preparing",
+      "target_digest": "83d2bfdd849fb22ef39fdf81b6115f77309f6fabb68e0ed45ed8160b3cb2b245"
+    }
+  }
 }
