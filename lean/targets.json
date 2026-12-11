@@ -24,6 +24,30 @@
           "value": "这一比较确定紧量子群作用是否能在开邻域互不相同的图上产生量子孪生顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph case is included by the natural-number quantifier and cannot witness distinct maps because its function algebra has one element. Equality of neighborhoods includes x equal to y, matching the Lean implication and the source definition. No connectedness, nonzero size, or invertibility assumption is added.",
+        "correspondence": {
+          "conclusion": "The target asserts existence of a twin-free graph for which the universal agreement condition fails, so it is the counterexample polarity of the source comparison.",
+          "correspondence": "For a nonempty finite vertex set, the spatial tensor product with the coefficient algebra is its finite product. Unital algebra homomorphisms give orthogonal idempotents summing to one in each row, and the explicit star and column conditions make the matrices magic unitaries. Their adjacency commutation expresses the action intertwining law. Conversely the universal unital C-star algebra of two such matrices agreeing after adjacency carries their matrix coproduct, giving two actions of one compact quantum group.",
+          "definitions": "Ordinary twins are distinct vertices with equal open neighborhoods. Quantum twins use two distinct actions of one compact quantum group with equal compositions with the adjacency operator, as in Definition 3.4 and Definition 3.8.",
+          "hypotheses": "The graph is finite, undirected and simple. The Lean target uses SimpleGraph on Fin n, injective adjacency rows, and the stated coefficient-algebra assumptions for every candidate action pair.",
+          "reviewer": "site-review-eLYnZA_U-CWud8Ayt-DTgXT31uaDx8AlV_QVa1v3gHw",
+          "scope": "The source question is general over finite classical graphs. The fixed target has the same arbitrary finite-graph scope and is independent of the already registered Question 3.17 item, which concerns only three specified graphs.",
+          "source_statement": "The paper asks whether quantum twin vertices are broader than ordinary twins for classical graphs, while the frozen statement asks for a finite graph with no ordinary twins and two distinct actions agreeing after adjacency."
+        },
+        "dependencies": "The fixed Trureturing rigidity lemma applies to algebra homomorphisms from a finite graph function algebra into an arbitrary unital complex algebra. Specialize its codomain to the pointwise coefficient algebra. The coaction and magic unitary correspondence is a mathematical interpretation of the frozen target. The referenced Lean lemma is the prior solution.",
+        "domains": "The graph vertex type is Fin n for arbitrary natural n, including n equal to zero. The coefficient algebra ranges over complete nontrivial normed star algebras with the required complex scalar action, and the universal quantifier covers every pair of algebra homomorphisms satisfying the action-matrix predicate.",
+        "evidence": {
+          "audit_sha256": "1f8efd6a2527852f8b59f3ee7ce3e8b2101c651d437be9058a60040e462c62bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32d3d043bf299a0429fcf0eb3b9ff40843c30014f097c70a8454a71d28c8cbee"
+        },
+        "nonvacuity": "For a positive finite vertex count the identity matrix always supplies an admissible action. The affirmative witness requires two different admissible actions that agree after adjacency on every vertex function.",
+        "preparer": "site-publication-55c0cbc1cc408f9793fb3396165d60f7a8a2d3e4",
+        "reviewer": "site-review-eLYnZA_U-CWud8Ayt-DTgXT31uaDx8AlV_QVa1v3gHw",
+        "source_sha256": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a",
+        "target_digest": "83d2bfdd849fb22ef39fdf81b6115f77309f6fabb68e0ed45ed8160b3cb2b245"
+      },
       "source": {
         "authors": [
           "Arkadiusz Bochniak",
@@ -37,7 +61,7 @@
         "revision": "55c0cbc1cc408f9793fb3396165d60f7a8a2d3e4",
         "sha256": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83d2bfdd849fb22ef39fdf81b6115f77309f6fabb68e0ed45ed8160b3cb2b245"
     }
   }
