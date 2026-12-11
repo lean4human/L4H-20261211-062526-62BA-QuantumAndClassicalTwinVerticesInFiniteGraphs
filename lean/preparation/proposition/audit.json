@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-vertex graph is harmless. Its function algebra and every pointwise coefficient algebra indexed by its vertices each have exactly one element.",
+      "clause": "finite-classical-graph",
+      "conclusion": "These two existential binders provide the graph on which both the neighborhood and the action conditions are imposed.",
+      "definitions": "A Lean simple graph gives a symmetric, irreflexive adjacency relation. This represents the unordered edges of an undirected simple graph.",
+      "dependencies": "The paper sets the finite undirected graph convention in Section One and states the general comparison at the start of Section Three, subsection two.",
+      "hypotheses": "The source compares finite classical graphs in general. The selected vertex count may be any natural number and the graph may be disconnected.",
+      "nonvacuity": "Complete graphs on positive finite vertex sets give examples of the graph domain and have pairwise distinct open neighborhoods.",
+      "quantifiers": "The affirmative direction chooses one natural number and one graph. Each finite classical graph can be represented after labeling its vertices by that finite index type.",
+      "scope_and_credit": "The four paper authors ask the general question. Their later numbered question on three fixed graphs has a separate permanent entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition allows identical vertices and handles empty neighborhoods, including the case of two isolated vertices with identical rows.",
+      "clause": "ordinary-twins",
+      "conclusion": "Equal adjacency rows force equality of the two corresponding vertices. This excludes every distinct ordinary twin pair.",
+      "definitions": "Equality of open neighborhoods is pointwise equivalence of adjacency at every vertex. The paper defines the neighborhood using unordered edges.",
+      "dependencies": "Definition 3.4 supplies the open neighborhood and Remark 3.7 supplies the equal adjacency row interpretation.",
+      "hypotheses": "Neighborhood injectivity is a conjunct required of the existential graph, matching the assumption that the graph has no ordinary twins.",
+      "nonvacuity": "Opening the neighborhood excludes the vertex itself in a simple graph. Distinct isolated vertices would violate the hypothesis.",
+      "quantifiers": "Both vertices and the neighbor test range over the entire vertex set. The implication is required for every ordered pair of vertices.",
+      "scope_and_credit": "The original definition and its adjacency row interpretation belong to the paper authors. The stronger rigidity conclusion is credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite products of the coefficient algebra realize the spatial tensor product for nonempty finite vertex sets. The empty vertex set cannot witness distinct maps.",
+      "clause": "common-quantum-group",
+      "conclusion": "One common coefficient algebra serves both maps. A universal algebra of the two action matrices gives them a single compact quantum group structure.",
+      "definitions": "The norm identity and conjugate linearity specify a complex C-star algebra with the indicated complete normed star-ring structure.",
+      "dependencies": "Definition 3.8 requires a shared compact quantum group. The universal algebra construction in the proof evidence describes the reverse passage from joint matrix witnesses.",
+      "hypotheses": "The shared coefficient algebra is complete, nontrivial, unital and complex, and its involution satisfies the norm and scalar conditions.",
+      "nonvacuity": "A compact quantum group supplies a nonzero unital coefficient algebra. The coproduct construction uses a finitely generated universal algebra and admits the identity matrices as a representation.",
+      "quantifiers": "The two actions concern one common coefficient algebra. This is quantified once inside the universal implication whose failure witnesses the affirmative answer.",
+      "scope_and_credit": "The compact quantum group requirement belongs to the external question. The Lean target encodes it through a pair of action matrices, with the equivalence justified mathematically.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there is only one vertex the single matrix entry is the unit. No nontrivial action difference can arise on that graph.",
+      "clause": "action-matrix-conditions",
+      "conclusion": "The two matrix products express intertwining with the graph adjacency operator on the vertex coordinate. For two magic matrices the coefficient coproduct yields the coactions.",
+      "definitions": "Each matrix entry is the value of the image of a point indicator at the output vertex. Multiplicativity and unitality yield row orthogonality and row sums.",
+      "dependencies": "Definition 1.2 supplies state preservation and the intertwining condition. Magic unitaries encode those conditions and support the common coefficient coproduct.",
+      "hypotheses": "Self-adjointness makes each idempotent a projection. Column unitality preserves the uniform state and column orthogonality completes the magic unitary relations.",
+      "nonvacuity": "On every positive finite vertex set the identity matrix supplies the trivial action. A witness of distinctness requires a difference of some point-indicator coefficients.",
+      "quantifiers": "The same matrix predicate is imposed on each of the two maps. Its index quantifiers range over all vertices, or all relevant ordered triples of vertices.",
+      "scope_and_credit": "The paper gives the graph-action definition. The matrix model is the formal representation used by this target and the interpretation is recorded in the proof evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertex functions with zero adjacency image satisfy the comparison automatically. The universal input condition still includes every adjacency output.",
+      "clause": "adjacency-agreement",
+      "conclusion": "Failure of the universal implication supplies agreement on the image of adjacency and inequality of the two maps, precisely the requested witness.",
+      "definitions": "The zero-one adjacency matrix multiplies a function by summing its values over the open neighbors of each output vertex.",
+      "dependencies": "Equation (4) is the agreement criterion. The fixed upstream adjacency operator uses the same matrix multiplication through Matrix.toLin prime.",
+      "hypotheses": "Agreement occurs after application of adjacency to the input. Both maps satisfy the action matrix hypotheses before the comparison.",
+      "nonvacuity": "No inverse of the adjacency matrix is required. The comparison retains graphs with singular adjacency and pairwise distinct adjacency rows.",
+      "quantifiers": "The agreement hypothesis applies to every complex-valued vertex function, including all point indicators, and equality compares the whole maps.",
+      "scope_and_credit": "The authors define quantum twins in terms of this equality. The Trureturing general rigidity declaration proves that the agreement forces equality under the twin-free hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper gives the ordinary-to-quantum direction by exchanging a pair of ordinary twins. Empty and one-vertex graphs admit no distinct maps of the indicated form, so they add no affirmative witnesses.",
+      "clause": "existential-direction",
+      "conclusion": "The target asserts an example with quantum twins and no ordinary twins. Its negation gives the negative answer to the question as posed.",
+      "definitions": "The failure of the implication is classically equivalent to witnesses with both action properties, agreement on adjacency and inequality of the two homomorphisms.",
+      "dependencies": "Remark 3.9 gives the ordinary-to-quantum implication. The general rigidity lemma from the fixed upstream revision supplies the disproof, and the source comparison determines its direction.",
+      "hypotheses": "The graph must lack ordinary twins. Both maps must describe graph actions over the same coefficient algebra and agree on every adjacency output.",
+      "nonvacuity": "The absence of ordinary twins is a separate condition on the graph. The requested witness must give two genuinely distinct graph actions with agreement after adjacency.",
+      "quantifiers": "There must be a finite graph with injective neighborhood rows, followed by failure of the universal implication for admissible coefficient algebras and pairs of actions.",
+      "scope_and_credit": "The four original proposers are identified on the source citation. The upstream declaration is credited as a later solution, and the existing three-graph question retains its own record.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32d3d043bf299a0429fcf0eb3b9ff40843c30014f097c70a8454a71d28c8cbee",
+  "repository": "lean4human/L4H-20261211-062526-62BA-QuantumAndClassicalTwinVerticesInFiniteGraphs",
+  "reviewer_operation": "site-review-eLYnZA_U-CWud8Ayt-DTgXT31uaDx8AlV_QVa1v3gHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of Section 3.2 asks the general comparison for finite classical graphs, and Remark 3.9 supplies the ordinary-to-quantum implication. Thus the complete affirmative witness is a finite simple graph with distinct open-neighborhood rows, one compact quantum group, and two distinct state-preserving graph actions agreeing on every adjacency output. The six clauses cover the graph domain, independent neighborhood condition, shared coefficient algebra, action conditions, adjacency agreement, and existential polarity. The matrix interpretation retains a common compact quantum group by the compatible coproduct on the universal algebra of the two matrices. The original paper gives partial small-graph results and separately asks the three-graph Question 3.17. The prior-solution reference points to the fixed team lemma with general finite-graph scope.",
+  "source_digest": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a",
+  "target_id": "proposition"
+}

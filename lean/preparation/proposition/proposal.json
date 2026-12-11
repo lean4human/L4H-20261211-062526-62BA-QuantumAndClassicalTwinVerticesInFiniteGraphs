@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is finite, undirected and simple, with arbitrary vertex count.",
+      "id": "finite-classical-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N_G(x)=\\{z\\in V:\\{x,z\\}\\in E\\}$ for the open neighborhood of $x$. Having no ordinary twins means that $N_G(x)=N_G(y)$ implies $x=y$ for every $x,y\\in V$.",
+      "id": "ordinary-twins",
+      "lean_fragment": "(∀ x y, (∀ z, G.Adj x z ↔ G.Adj y z) → x = y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a compact quantum group $H$, and two distinct actions $\\rho_1,\\rho_2\\colon\\mathbb C^V\\to\\mathbb C^V\\otimes_{\\min}\\mathrm{C}(H)$ of that same $H$ on $G$",
+      "id": "common-quantum-group",
+      "lean_fragment": "∀ (B : Type) [NormedRing B] [NormedAlgebra ℂ B] [StarRing B] [CompleteSpace B]\n        [Nontrivial B],\n      (∀ b : B, ‖star b * b‖ = ‖b‖ ^ 2) →\n      (∀ (c : ℂ) (b : B), star (c • b) = star c • star b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each action is a compact quantum group coaction preserving the uniform state and satisfying $\\rho_i\\circ A_G=(A_G\\otimes\\mathrm{id})\\circ\\rho_i$ for $i=1,2$.",
+      "id": "action-matrix-conditions",
+      "lean_fragment": "let adjacency : Matrix (Fin n) (Fin n) ℂ := G.adjMatrix ℂ\n      let adjacencyOverB : Matrix (Fin n) (Fin n) B := adjacency.map (algebraMap ℂ B)\n      let hasActionMatrix : ((Fin n → ℂ) →ₐ[ℂ] (Fin n → B)) → Prop := fun ρ =>\n        let U : Matrix (Fin n) (Fin n) B := fun i j => ρ (Pi.single j 1) i\n        (∀ i j, star (U i j) = U i j) ∧\n        (∀ j, Finset.univ.sum (fun i => U i j) = 1) ∧\n        (∀ i k j, i ≠ k → U i j * U k j = 0) ∧\n        U * adjacencyOverB = adjacencyOverB * U\n      ∀ (ρ₁ ρ₂ : (Fin n → ℂ) →ₐ[ℂ] (Fin n → B)),\n        hasActionMatrix ρ₁ → hasActionMatrix ρ₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\forall f\\in\\mathbb C^V,\\quad \\rho_1(A_G f)=\\rho_2(A_G f)?$$",
+      "id": "adjacency-agreement",
+      "lean_fragment": "(∀ f, ρ₁ (adjacency.mulVec f) = ρ₂ (adjacency.mulVec f)) → ρ₁ = ρ₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can a finite classical simple graph $G=(V,E)$ have quantum twin vertices when it has no ordinary twin vertices? In full, does there exist such a graph, a compact quantum group $H$, and two distinct actions $\\rho_1,\\rho_2\\colon\\mathbb C^V\\to\\mathbb C^V\\otimes_{\\min}\\mathrm{C}(H)$ of that same $H$ on $G$ such that\n$$\\forall f\\in\\mathbb C^V,\\quad \\rho_1(A_G f)=\\rho_2(A_G f)?$$\nThe authors' twin-transposition construction gives the implication from ordinary twins to quantum twins. The question therefore asks whether the two notions always coincide.",
+      "id": "existential-direction",
+      "lean_fragment": "  exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ x y, (∀ z, G.Adj x z ↔ G.Adj y z) → x = y) ∧\n    ¬ (∀ (B : Type) [NormedRing B] [NormedAlgebra ℂ B] [StarRing B] [CompleteSpace B]\n        [Nontrivial B],\n      (∀ b : B, ‖star b * b‖ = ‖b‖ ^ 2) →\n      (∀ (c : ℂ) (b : B), star (c • b) = star c • star b) →\n      let adjacency : Matrix (Fin n) (Fin n) ℂ := G.adjMatrix ℂ\n      let adjacencyOverB : Matrix (Fin n) (Fin n) B := adjacency.map (algebraMap ℂ B)\n      let hasActionMatrix : ((Fin n → ℂ) →ₐ[ℂ] (Fin n → B)) → Prop := fun ρ =>\n        let U : Matrix (Fin n) (Fin n) B := fun i j => ρ (Pi.single j 1) i\n        (∀ i j, star (U i j) = U i j) ∧\n        (∀ j, Finset.univ.sum (fun i => U i j) = 1) ∧\n        (∀ i k j, i ≠ k → U i j * U k j = 0) ∧\n        U * adjacencyOverB = adjacencyOverB * U\n      ∀ (ρ₁ ρ₂ : (Fin n → ℂ) →ₐ[ℂ] (Fin n → B)),\n        hasActionMatrix ρ₁ → hasActionMatrix ρ₂ →\n        (∀ f, ρ₁ (adjacency.mulVec f) = ρ₂ (adjacency.mulVec f)) → ρ₁ = ρ₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55c0cbc1cc408f9793fb3396165d60f7a8a2d3e4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition quantifies a finite simple graph with pairwise distinct open neighborhoods. For that graph it asserts failure of the statement that any two eligible actions agreeing after adjacency must coincide.",
+      "credit": "Arkadiusz Bochniak, Igor Chełstowski, Paweł Kasprzak, and Piotr M. Sołtan pose the comparison and define quantum twins. The Trureturing team receives prior credit for the fixed general algebraic rigidity lemma used to disprove the formal target.",
+      "motivation": "The authors ask whether quantum twin vertices can occur in a finite classical graph whose open neighborhoods separate all vertices. Their Section Three comparison is an open question in the cited version and the frozen target records its existential counterexample direction.",
+      "statement": "Can a finite classical simple graph $G=(V,E)$ have quantum twin vertices when it has no ordinary twin vertices? In full, does there exist such a graph, a compact quantum group $H$, and two distinct actions $\\rho_1,\\rho_2\\colon\\mathbb C^V\\to\\mathbb C^V\\otimes_{\\min}\\mathrm{C}(H)$ of that same $H$ on $G$ such that\n$$\\forall f\\in\\mathbb C^V,\\quad \\rho_1(A_G f)=\\rho_2(A_G f)?$$\nThe authors' twin-transposition construction gives the implication from ordinary twins to quantum twins. The question therefore asks whether the two notions always coincide.",
+      "title": "Can quantum twins occur in a finite classical graph without ordinary twins?"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题寻找一张各顶点开邻域互不相同的有限简单图。它要求存在同一个紧量子群的两个不同作用，并且两个作用在先应用邻接算子后对每个顶点函数给出相同结果。",
+      "credit": "Arkadiusz Bochniak、Igor Chełstowski、Paweł Kasprzak 和 Piotr M. Sołtan 提出比较并定义量子孪生。固定的一般代数刚性引理来自 Trureturing 团队，作为本题形式化否证的既有解答依据。",
+      "motivation": "作者在第三节询问，没有普通孪生顶点的有限经典图是否仍可有量子孪生顶点。冻结题面将原文的比较写成寻找这样一张图的存在性问题。",
+      "statement": "有限经典简单图 $G=(V,E)$ 没有普通孪生顶点时，能否具有量子孪生顶点？具体来说，是否存在这样的图、一个紧量子群 $H$ 以及同一个 $H$ 在 $G$ 上的两个不同作用 $\\rho_1,\\rho_2\\colon\\mathbb C^V\\to\\mathbb C^V\\otimes_{\\min}\\mathrm{C}(H)$，满足\n$$\\forall f\\in\\mathbb C^V,\\quad \\rho_1(A_G f)=\\rho_2(A_G f)?$$\n原作者通过交换一对普通孪生顶点，给出了普通孪生蕴含量子孪生的构造。因此，本题也可表述为这两个概念是否总是等价。",
+      "title": "没有普通孪生顶点的有限经典图能否具有量子孪生顶点？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062526-62BA-QuantumAndClassicalTwinVerticesInFiniteGraphs",
+  "review_scope": {
+    "boundary_cases": "The empty graph case is included by the natural-number quantifier and cannot witness distinct maps because its function algebra has one element. Equality of neighborhoods includes x equal to y, matching the Lean implication and the source definition. No connectedness, nonzero size, or invertibility assumption is added.",
+    "correspondence": {
+      "conclusion": "The target asserts existence of a twin-free graph for which the universal agreement condition fails, so it is the counterexample polarity of the source comparison.",
+      "correspondence": "For a nonempty finite vertex set, the spatial tensor product with the coefficient algebra is its finite product. Unital algebra homomorphisms give orthogonal idempotents summing to one in each row, and the explicit star and column conditions make the matrices magic unitaries. Their adjacency commutation expresses the action intertwining law. Conversely the universal unital C-star algebra of two such matrices agreeing after adjacency carries their matrix coproduct, giving two actions of one compact quantum group.",
+      "definitions": "Ordinary twins are distinct vertices with equal open neighborhoods. Quantum twins use two distinct actions of one compact quantum group with equal compositions with the adjacency operator, as in Definition 3.4 and Definition 3.8.",
+      "hypotheses": "The graph is finite, undirected and simple. The Lean target uses SimpleGraph on Fin n, injective adjacency rows, and the stated coefficient-algebra assumptions for every candidate action pair.",
+      "reviewer": "site-review-eLYnZA_U-CWud8Ayt-DTgXT31uaDx8AlV_QVa1v3gHw",
+      "scope": "The source question is general over finite classical graphs. The fixed target has the same arbitrary finite-graph scope and is independent of the already registered Question 3.17 item, which concerns only three specified graphs.",
+      "source_statement": "The paper asks whether quantum twin vertices are broader than ordinary twins for classical graphs, while the frozen statement asks for a finite graph with no ordinary twins and two distinct actions agreeing after adjacency."
+    },
+    "dependencies": "The fixed Trureturing rigidity lemma applies to algebra homomorphisms from a finite graph function algebra into an arbitrary unital complex algebra. Specialize its codomain to the pointwise coefficient algebra. The coaction and magic unitary correspondence is a mathematical interpretation of the frozen target. The referenced Lean lemma is the prior solution.",
+    "domains": "The graph vertex type is Fin n for arbitrary natural n, including n equal to zero. The coefficient algebra ranges over complete nontrivial normed star algebras with the required complex scalar action, and the universal quantifier covers every pair of algebra homomorphisms satisfying the action-matrix predicate.",
+    "nonvacuity": "For a positive finite vertex count the identity matrix always supplies an admissible action. The affirmative witness requires two different admissible actions that agree after adjacency on every vertex function.",
+    "preparer": "site-publication-55c0cbc1cc408f9793fb3396165d60f7a8a2d3e4",
+    "reviewer": "site-review-eLYnZA_U-CWud8Ayt-DTgXT31uaDx8AlV_QVa1v3gHw",
+    "source_sha256": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a",
+    "target_digest": "83d2bfdd849fb22ef39fdf81b6115f77309f6fabb68e0ed45ed8160b3cb2b245"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arkadiusz Bochniak",
+      "Igor Chełstowski",
+      "Paweł Kasprzak",
+      "Piotr M. Sołtan"
+    ],
+    "locator": "Opening paragraph of Section Three, subsection two, on page eleven.",
+    "path": "README.md",
+    "prior_credit": "The four paper authors pose the comparison and give the twin-transposition construction. The TruReturing team proves general algebraic rigidity for finite twin-free graphs.",
+    "revision": "55c0cbc1cc408f9793fb3396165d60f7a8a2d3e4",
+    "sha256": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a"
+  },
+  "source_digest": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a",
+  "sources": {
+    "README.md": {
+      "sha256": "8a593983c5bd67d970bfe2155cde86adabbde30601e48fbca7ebdc330f57126a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ x y, (∀ z, G.Adj x z ↔ G.Adj y z) → x = y) ∧\n    ¬ (∀ (B : Type) [NormedRing B] [NormedAlgebra ℂ B] [StarRing B] [CompleteSpace B]\n        [Nontrivial B],\n      (∀ b : B, ‖star b * b‖ = ‖b‖ ^ 2) →\n      (∀ (c : ℂ) (b : B), star (c • b) = star c • star b) →\n      let adjacency : Matrix (Fin n) (Fin n) ℂ := G.adjMatrix ℂ\n      let adjacencyOverB : Matrix (Fin n) (Fin n) B := adjacency.map (algebraMap ℂ B)\n      let hasActionMatrix : ((Fin n → ℂ) →ₐ[ℂ] (Fin n → B)) → Prop := fun ρ =>\n        let U : Matrix (Fin n) (Fin n) B := fun i j => ρ (Pi.single j 1) i\n        (∀ i j, star (U i j) = U i j) ∧\n        (∀ j, Finset.univ.sum (fun i => U i j) = 1) ∧\n        (∀ i k j, i ≠ k → U i j * U k j = 0) ∧\n        U * adjacencyOverB = adjacencyOverB * U\n      ∀ (ρ₁ ρ₂ : (Fin n → ℂ) →ₐ[ℂ] (Fin n → B)),\n        hasActionMatrix ρ₁ → hasActionMatrix ρ₂ →\n        (∀ f, ρ₁ (adjacency.mulVec f) = ρ₂ (adjacency.mulVec f)) → ρ₁ = ρ₂)\n",
+    "state": "preparing",
+    "target_digest": "83d2bfdd849fb22ef39fdf81b6115f77309f6fabb68e0ed45ed8160b3cb2b245"
+  },
+  "target_id": "proposition"
+}
