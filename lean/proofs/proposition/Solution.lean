@@ -3,9 +3,15 @@ import Target
 import D5.S3.Quantum.BochniakChelstowskiKasprzakSoltanQuantumTwins
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
+  classical
   unfold wishpool_target_prop
   rintro ⟨n, G, twinFree, differentActions⟩
   apply differentActions
-  intro B _ _ _ _ _ _ _ ρ₁ ρ₂ _ _ agree
-  exact D5.S3.Quantum.BochniakChelstowskiKasprzakSoltanQuantumTwins.algHom_eq_of_adjacency_eq
-    G twinFree ρ₁ ρ₂ (fun f => agree f)
+  intro B _ _ _ _ _ _ _
+  dsimp only
+  intro ρ₁ ρ₂ _ _ agree
+  refine D5.S3.Quantum.BochniakChelstowskiKasprzakSoltanQuantumTwins.algHom_eq_of_adjacency_eq
+    G twinFree ρ₁ ρ₂ ?_
+  intro f
+  change ρ₁ ((G.adjMatrix ℂ).mulVec f) = ρ₂ ((G.adjMatrix ℂ).mulVec f)
+  exact agree f
